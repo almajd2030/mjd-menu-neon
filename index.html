@@ -1,0 +1,1089 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المنيو | MJD MENU</title>
+<meta name="description" content="منيو إلكتروني — اعرض الأصناف والأسعار والصور من جوالك بدون تطبيق.">
+<meta name="theme-color" content="#5A0B1F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="المنيو | MJD MENU">
+<link rel="icon" href="https://mjd-menu.pages.dev/images/favicon.ico" sizes="any">
+<link rel="icon" href="https://mjd-menu.pages.dev/images/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="https://mjd-menu.pages.dev/images/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="https://mjd-menu.pages.dev/images/apple-touch-icon.png">
+<link rel="manifest" href="https://mjd-menu.pages.dev/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================================
+   MJD MENU — نظام تصميم مشترك لكل صفحات المنصة
+   نفس نظام MJD: عنابي + ذهبي على صفحة فاتحة. عربي RTL أولًا، الهاتف أولًا.
+   ========================================================================= */
+
+:root {
+  --bg: #FBF7F2;
+  --bg-deep: #F5EDE2;
+  --surface: #FFFFFF;
+  --surface-2: #FDF3E7;
+  --ink: #2A211A;
+  --ink-soft: #6B5F54;
+  --line: #E7D6BF;
+  --brand: #7A1230;
+  --brand-dark: #4A0A1C;
+  --brand-soft: #F8E4EA;
+  --accent: #C9952A;
+  --accent-dark: #A87A1E;
+  --accent-soft: #F5E4BE;
+  --on-dark: #FFF7EC;
+  --on-dark-soft: #F2D9CB;
+  --dark: #1F170E;
+  --ok: #2F6B3A;
+  --ok-soft: #E6F0E4;
+  --warn: #8A5A12;
+  --danger: #A0231F;
+  --danger-soft: #FBE9E7;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-lg: 22px;
+  --shadow: 0 1px 2px rgba(31,23,14,.07), 0 10px 26px rgba(31,23,14,.10);
+  --shadow-sm: 0 1px 2px rgba(31,23,14,.08);
+  --font: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+  --tab-h: 62px;
+  --grad-hero: radial-gradient(120% 130% at 100% 0%, #A51F3E 0%, rgba(165,31,62,0) 58%), linear-gradient(160deg, #5A0B1F 0%, #3B0A16 55%, #19050A 100%);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font); font-size: 16px; line-height: 1.7;
+  display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh;
+}
+img, svg { display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.3; font-weight: 700; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+[hidden] { display: none !important; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip-link { position: absolute; inset-block-start: -60px; inset-inline-start: 12px; z-index: 100; background: var(--brand); color: var(--on-dark); padding: 10px 16px; border-radius: var(--radius-sm); }
+.skip-link:focus { inset-block-start: 12px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+.wrap { width: min(1180px, 100% - 28px); margin-inline: auto; }
+.wrap--narrow { width: min(760px, 100% - 28px); margin-inline: auto; }
+
+.i { width: 22px; height: 22px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.i--sm { width: 18px; height: 18px; }
+
+/* ------------------------------------------------------------- أزرار */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 46px; padding: 0 18px; border: 1px solid transparent; border-radius: 999px;
+  background: var(--accent); color: #2A1B05; font-weight: 600; font-size: .95rem;
+  cursor: pointer; transition: background .15s ease, transform .06s ease, box-shadow .15s ease;
+  text-align: center;
+}
+.btn:active { transform: translateY(1px); }
+.btn:hover { background: #D9A63B; }
+.btn--brand { background: var(--brand); color: var(--on-dark); }
+.btn--brand:hover { background: #8E1A39; }
+.btn--ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+.btn--ghost:hover { background: var(--surface-2); }
+.btn--on-dark { background: var(--accent); color: #2A1B05; }
+.btn--outline-light { background: transparent; border-color: rgba(255,247,236,.45); color: var(--on-dark); }
+.btn--outline-light:hover { background: rgba(255,247,236,.12); }
+.btn--danger { background: var(--danger-soft); color: var(--danger); border-color: #F0C9C4; }
+.btn--danger:hover { background: #F7DAD6; }
+.btn--sm { min-height: 38px; padding: 0 14px; font-size: .86rem; }
+.btn--block { width: 100%; }
+.btn[disabled] { opacity: .55; pointer-events: none; }
+
+.icon-btn {
+  display: inline-grid; place-items: center; width: 42px; height: 42px;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink); cursor: pointer;
+}
+.icon-btn:hover { background: var(--surface-2); }
+
+.lang-btn {
+  min-width: 46px; height: 38px; padding: 0 10px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft);
+  font-size: .78rem; font-weight: 700; letter-spacing: .04em; cursor: pointer;
+}
+
+/* ------------------------------------------------------------- شرائح */
+.chip {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
+  min-height: 38px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft);
+  font-size: .85rem; font-weight: 500; white-space: nowrap; cursor: pointer;
+}
+.chip:hover { border-color: var(--accent); }
+.chip.is-on { background: var(--brand); border-color: var(--brand); color: var(--on-dark); font-weight: 600; }
+.chip--gold.is-on { background: var(--accent); border-color: var(--accent); color: #2A1B05; }
+.chip-row { display: flex; gap: 8px; overflow-x: auto; padding-block: 2px; scrollbar-width: none; }
+.chip-row::-webkit-scrollbar { display: none; }
+
+/* ------------------------------------------------------------- بطاقات */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.card__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-block-end: 1px solid var(--line); }
+.card__body { padding: 16px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 9px; border-radius: 999px; font-size: .68rem; font-weight: 700;
+  background: var(--surface-2); color: var(--ink-soft); border: 1px solid var(--line);
+}
+.badge--gold { background: var(--accent-soft); color: #6B4A06; border-color: #E8CE93; }
+.badge--brand { background: var(--brand-soft); color: var(--brand); border-color: #EBC7D2; }
+.badge--ok { background: var(--ok-soft); color: var(--ok); border-color: #CBE0C7; }
+.badge--warn { background: #FDF0D8; color: var(--warn); border-color: #EBD3A4; }
+.badge--muted { background: #F1ECE5; color: var(--ink-soft); }
+
+/* ------------------------------------------------------------- نماذج */
+.field { display: flex; flex-direction: column; gap: 6px; margin-block-end: 14px; }
+.field__label { font-size: .82rem; font-weight: 600; color: var(--ink-soft); }
+.field__hint { font-size: .74rem; color: var(--ink-soft); }
+.input, .select, .textarea {
+  width: 100%; min-height: 46px; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: var(--surface); color: var(--ink); font: inherit; font-size: .95rem;
+}
+.textarea { min-height: 84px; resize: vertical; line-height: 1.6; }
+.input:focus, .select:focus, .textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(201,149,42,.18); }
+.field--row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+.switch input { width: 44px; height: 26px; appearance: none; background: #E2D8CB; border-radius: 999px; position: relative; cursor: pointer; transition: background .15s ease; }
+.switch input::after { content: ""; position: absolute; inset-block-start: 3px; inset-inline-start: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .15s ease; }
+.switch input:checked { background: var(--brand); }
+.switch input:checked::after { transform: translateX(-18px); }
+[dir="ltr"] .switch input:checked::after { transform: translateX(18px); }
+
+/* ------------------------------------------------------------- حالات */
+.notice { padding: 12px 14px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--line); font-size: .88rem; }
+.notice--err { background: var(--danger-soft); border-color: #F0C9C4; color: #7E1B18; }
+.notice--ok { background: var(--ok-soft); border-color: #CBE0C7; color: #255A2E; }
+.empty { display: grid; place-items: center; gap: 8px; padding: 40px 18px; text-align: center; color: var(--ink-soft); }
+.empty svg { width: 42px; height: 42px; opacity: .5; }
+.skeleton { background: linear-gradient(90deg, #F1E9DE 25%, #F8F2E9 37%, #F1E9DE 63%); background-size: 400% 100%; animation: sk 1.2s ease infinite; border-radius: var(--radius-sm); }
+@keyframes sk { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+
+/* ------------------------------------------------------------- مودال / شيت */
+.modal { position: fixed; inset: 0; z-index: 80; display: grid; align-items: end; }
+.modal__backdrop { position: absolute; inset: 0; background: rgba(26,18,12,.5); backdrop-filter: blur(2px); }
+.modal__card {
+  position: relative; z-index: 1; background: var(--surface); border-radius: 22px 22px 0 0;
+  max-height: 92vh; overflow-y: auto; box-shadow: var(--shadow);
+  animation: sheet .22s ease;
+}
+@keyframes sheet { from { transform: translateY(24px); opacity: .6; } to { transform: none; opacity: 1; } }
+.modal__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-block-end: 1px solid var(--line); position: sticky; top: 0; background: var(--surface); border-radius: 22px 22px 0 0; z-index: 2; }
+.modal__title { font-size: 1rem; }
+.modal__body { padding: 16px; }
+.modal__foot { display: flex; gap: 8px; padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px)); border-block-start: 1px solid var(--line); position: sticky; bottom: 0; background: var(--surface); }
+.modal__foot .btn { flex: 1; }
+@media (min-width: 720px) {
+  .modal { align-items: center; justify-items: center; }
+  .modal__card { width: min(560px, 92vw); border-radius: var(--radius-lg); }
+  .modal__head { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+}
+
+/* ------------------------------------------------------------- توست */
+.toast {
+  position: fixed; inset-block-end: calc(18px + env(safe-area-inset-bottom, 0px)); inset-inline: 0;
+  margin-inline: auto; width: max-content; max-width: 90vw; z-index: 120;
+  background: var(--dark); color: var(--on-dark); padding: 10px 18px; border-radius: 999px;
+  font-size: .88rem; box-shadow: var(--shadow); animation: toast .2s ease;
+}
+@keyframes toast { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ------------------------------------------------------------- هيدر وفوتر */
+.topbar { position: sticky; top: 0; z-index: 40; background: rgba(251,247,242,.94); backdrop-filter: blur(10px); border-block-end: 1px solid var(--line); }
+.topbar__inner { display: flex; align-items: center; gap: 10px; min-height: 62px; }
+.brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; }
+.brand__mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; flex: 0 0 auto; }
+.brand__mark img { width: 100%; height: 100%; border-radius: 50%; display: block; }
+.brand__mark svg { width: 20px; height: 20px; }
+.brand__text { font-size: 1.02rem; letter-spacing: .01em; }
+.spacer { flex: 1 1 auto; }
+
+.site-footer { margin-block-start: auto; background: #1F170E; color: var(--on-dark-soft); padding: 30px 0 26px; font-size: .88rem; }
+.site-footer a { color: var(--on-dark); }
+.footer-grid { display: grid; gap: 18px; }
+.footer-brand { color: var(--on-dark); font-weight: 700; font-size: 1.05rem; }
+.footer-legal { margin-block-start: 18px; padding-block-start: 14px; border-block-start: 1px solid rgba(255,247,236,.14); font-size: .78rem; opacity: .8; }
+
+@media (min-width: 860px) {
+  .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; }
+}
+
+</style>
+<style>
+/* =========================================================================
+   MJD MENU — صفحة المنيو العامة (اللي بيفتحها العميل بعد مسح الكود)
+   ========================================================================= */
+
+body.menu-page { background: var(--bg); padding-block-end: calc(74px + env(safe-area-inset-bottom, 0px)); }
+
+/* ------------------------------------------------------------------ هيرو */
+.m-hero { position: relative; background: var(--grad-hero); color: var(--on-dark); overflow: hidden; }
+.m-hero__cover { position: absolute; inset: 0; }
+.m-hero__cover img { width: 100%; height: 100%; object-fit: cover; opacity: .38; }
+.m-hero__cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(25,5,10,.35) 0%, rgba(25,5,10,.72) 55%, rgba(25,5,10,.92) 100%); }
+.m-hero__inner { position: relative; z-index: 1; padding: 18px 0 0; }
+.m-hero__bar { display: flex; align-items: center; gap: 8px; }
+.m-hero__bar .brand__text { color: var(--on-dark); font-size: .92rem; letter-spacing: .06em; }
+.m-hero__bar .icon-btn, .m-hero__bar .lang-btn { background: rgba(255,247,236,.12); border-color: rgba(255,247,236,.3); color: var(--on-dark); }
+.m-hero__id { display: flex; align-items: center; gap: 13px; margin-block-start: 22px; }
+.m-hero__logo { width: 64px; height: 64px; border-radius: 18px; object-fit: cover; border: 2px solid rgba(201,149,42,.55); background: #3B0A16; flex: 0 0 auto; }
+.m-hero__name { font-size: clamp(1.35rem, 6.2vw, 1.9rem); line-height: 1.25; }
+.m-hero__tag { font-size: .86rem; color: var(--on-dark-soft); margin-block-start: 4px; line-height: 1.55; max-width: 34ch; }
+.m-hero__pills { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 14px 16px; }
+.m-hero__pill { display: inline-flex; align-items: center; gap: 5px; font-size: .72rem; padding: 4px 10px; border-radius: 999px; background: rgba(255,247,236,.12); border: 1px solid rgba(255,247,236,.28); color: var(--on-dark); }
+.m-hero__pill svg { width: 14px; height: 14px; }
+.m-hero__pill--gold { background: rgba(201,149,42,.2); border-color: rgba(201,149,42,.5); color: #F5E4BE; }
+
+/* ------------------------------------------------------------------ بحث */
+.m-search { position: relative; margin-block-end: 16px; }
+.m-search input {
+  width: 100%; min-height: 48px; padding-inline: 44px 14px; border-radius: 999px;
+  border: 1px solid rgba(255,247,236,.32); background: rgba(255,247,236,.13); color: var(--on-dark);
+  font: inherit; font-size: .92rem;
+}
+.m-search input::placeholder { color: rgba(255,247,236,.65); }
+.m-search input:focus { background: rgba(255,247,236,.2); outline: none; border-color: var(--accent); }
+.m-search svg { position: absolute; inset-inline-start: 14px; inset-block-start: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: rgba(255,247,236,.75); }
+
+/* ------------------------------------------------------- بطاقة معلومات */
+.m-info { margin-block-start: 12px; position: relative; z-index: 2; }
+.m-info__card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px 14px; display: grid; gap: 8px; }
+.m-info__row { display: flex; align-items: flex-start; gap: 8px; font-size: .82rem; color: var(--ink-soft); }
+.m-info__row svg { width: 17px; height: 17px; flex: 0 0 auto; color: var(--brand); margin-block-start: 2px; }
+.m-info__row b { color: var(--ink); font-weight: 600; }
+.m-demo { display: flex; gap: 8px; align-items: flex-start; background: #FDF0D8; border: 1px solid #EBD3A4; color: #6B4A06; border-radius: var(--radius-sm); padding: 8px 12px; font-size: .78rem; margin-block-start: 10px; }
+
+/* ------------------------------------------------------------- شريط الفئات */
+.m-catbar { position: sticky; top: 0; z-index: 30; background: rgba(251,247,242,.96); backdrop-filter: blur(10px); border-block-end: 1px solid var(--line); padding-block: 10px; }
+.m-catbar__inner { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.m-catbar__inner::-webkit-scrollbar { display: none; }
+.m-catbar .chip { min-height: 36px; font-size: .82rem; }
+.m-catbar .chip .ico { font-size: .95rem; line-height: 1; }
+
+/* ----------------------------------------------------------------- أقسام */
+.m-sec { padding-block-start: 18px; }
+.m-sec__head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-block-end: 10px; }
+.m-sec__title { font-size: 1.12rem; display: flex; align-items: center; gap: 8px; }
+.m-sec__title span.ico { font-size: 1.1rem; }
+.m-sec__count { font-size: .74rem; color: var(--ink-soft); }
+.m-list { display: grid; gap: 10px; }
+
+/* ------------------------------------------------------------- كارت الصنف */
+.m-item {
+  display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: stretch;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 9px; cursor: pointer; text-align: start; width: 100%;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.m-item:hover { border-color: #D9C4A6; box-shadow: var(--shadow-sm); }
+.m-item__art { position: relative; border-radius: 12px; overflow: hidden; background: linear-gradient(150deg, #F7E9D8, #EFDCC4); display: grid; place-items: center; min-height: 92px; }
+.m-item__art img { width: 100%; height: 100%; object-fit: cover; }
+.m-item__art .mono { font-size: 1.5rem; font-weight: 700; color: #B08A55; }
+.m-item__body { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding-block: 2px; }
+.m-item__name { font-size: .95rem; font-weight: 600; line-height: 1.45; }
+.m-item__desc { font-size: .78rem; color: var(--ink-soft); line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.m-item__foot { margin-block-start: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-block-start: 4px; }
+.m-price { font-weight: 700; font-size: .98rem; color: var(--brand); font-variant-numeric: tabular-nums; }
+.m-price small { font-size: .68rem; font-weight: 600; color: var(--ink-soft); margin-inline-start: 3px; }
+.m-price--old { font-size: .76rem; color: var(--ink-soft); text-decoration: line-through; font-weight: 500; }
+.m-item.is-off .m-item__art img { filter: grayscale(.7) opacity(.55); }
+.m-item.is-off .m-item__name { color: var(--ink-soft); }
+.m-item__tags { display: flex; gap: 5px; flex-wrap: wrap; }
+.m-item__tags .badge { font-size: .62rem; padding: 1px 7px; }
+
+/* ------------------------------------------------------------------ شيت */
+.m-sheet__img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--surface-2); }
+.m-sheet__body { padding: 16px; }
+.m-sheet__name { font-size: 1.22rem; }
+.m-sheet__desc { margin-block-start: 8px; color: var(--ink-soft); font-size: .9rem; line-height: 1.7; }
+.m-sheet__meta { display: flex; flex-wrap: wrap; gap: 6px; margin-block-start: 12px; }
+.m-sheet__price { display: flex; align-items: baseline; gap: 10px; margin-block-start: 14px; }
+.m-sheet__price .m-price { font-size: 1.4rem; }
+
+/* ------------------------------------------------------------ شريط سفلي */
+.m-bottombar {
+  position: fixed; inset-block-end: 0; inset-inline: 0; z-index: 50;
+  background: rgba(255,255,255,.97); border-block-start: 1px solid var(--line);
+  padding-block: 8px calc(8px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -6px 20px rgba(31,23,14,.06);
+}
+.m-bottombar__inner { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.m-act { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px; border-radius: 12px; font-size: .72rem; color: var(--ink-soft); background: none; border: 0; cursor: pointer; }
+.m-act svg { width: 21px; height: 21px; color: var(--brand); }
+.m-act--wa svg { color: #1F8A4C; }
+.m-act:hover { background: var(--surface-2); }
+
+/* -------------------------------------------------------------- فوتر المنيو */
+.m-foot { padding-block: 26px 18px; text-align: center; color: var(--ink-soft); font-size: .78rem; }
+.m-foot__brand { display: inline-flex; align-items: center; gap: 6px; color: var(--brand); font-weight: 700; margin-block-start: 8px; }
+.m-foot__brand svg { width: 16px; height: 16px; }
+
+/* ------------------------------------------------------------ سطح المكتب */
+@media (min-width: 760px) {
+  .m-list { grid-template-columns: 1fr 1fr; }
+  .m-hero__inner { padding-block-start: 22px; }
+  .m-hero__id { margin-block-start: 30px; }
+  .m-hero__logo { width: 78px; height: 78px; }
+  .m-info__card { grid-template-columns: 1fr 1fr; }
+  .m-bottombar { display: none; }
+  body.menu-page { padding-block-end: 0; }
+}
+@media (min-width: 1024px) {
+  .m-list { grid-template-columns: repeat(3, 1fr); }
+  .m-hero__inner { padding-block-end: 8px; }
+}
+
+/* أيقونات صغيرة داخل التنبيهات */
+.m-demo svg { width: 18px; height: 18px; flex: 0 0 auto; margin-block-start: 2px; }
+
+</style>
+<style>
+/* ===== MJD NEON theme override ===== */
+:root{
+  --bg:#0B1220; --bg-deep:#0E1526; --surface:#131C2E; --surface-2:#17223A;
+  --ink:#E8F1FF; --ink-soft:#9FB2CC; --line:rgba(120,200,255,.18);
+  --brand:#38E1FF; --brand-dark:#0A1524; --brand-soft:rgba(56,225,255,.12);
+  --accent:#8B7BFF; --accent-dark:#6F5BFF; --accent-soft:rgba(139,123,255,.16);
+  --on-dark:#EAF6FF; --on-dark-soft:#A9C4DD; --dark:#070C16;
+  --ok:#35E39B; --ok-soft:rgba(53,227,155,.14); --warn:#FFC24B; --danger:#FF6B6B; --danger-soft:rgba(255,107,107,.14);
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 12px 30px rgba(0,0,0,.45);
+  --grad-hero:radial-gradient(120% 130% at 100% 0%,rgba(56,225,255,.22) 0%,rgba(56,225,255,0) 55%),radial-gradient(120% 130% at 0% 100%,rgba(139,123,255,.18) 0%,rgba(139,123,255,0) 60%),linear-gradient(160deg,#0A1524 0%,#0B1220 55%,#070C16 100%);
+}
+html{color-scheme:dark}
+body{background:radial-gradient(900px 520px at 85% -10%,rgba(56,225,255,.10),transparent 60%),radial-gradient(800px 520px at 5% 105%,rgba(139,123,255,.10),transparent 62%),var(--bg);background-attachment:fixed;color:var(--ink)}
+h1,h2,h3{color:#F2F9FF;text-shadow:0 0 22px rgba(56,225,255,.18)}
+.card,.a-card,.a-stat,.modal__card,.m-item,.m-cat,.a-row,.panel,.box{background:linear-gradient(180deg,rgba(23,34,58,.92),rgba(14,21,38,.92));border:1px solid var(--line);box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 14px 34px rgba(0,0,0,.42)}
+.btn--brand{background:linear-gradient(180deg,#5BE9FF,#29C8E8);color:#04121C!important;font-weight:700;box-shadow:0 0 0 1px rgba(56,225,255,.35),0 8px 24px rgba(56,225,255,.28)}
+.btn--gold{background:linear-gradient(180deg,#A99BFF,#7E6BFF);color:#04121C!important;font-weight:700;box-shadow:0 0 0 1px rgba(139,123,255,.35),0 8px 24px rgba(139,123,255,.25)}
+[class*="price"],[class*="amount"]{color:var(--brand);text-shadow:0 0 14px rgba(56,225,255,.45);font-weight:700}
+.chip,.pill,.badge{background:rgba(56,225,255,.10);border:1px solid rgba(56,225,255,.28);color:#CBEEFF}
+input,select,textarea{background:rgba(10,18,32,.9);border:1px solid var(--line);color:var(--ink)}
+a{color:var(--brand)}
+
+</style>
+</head>
+<body class="menu-page">
+<a class="skip-link" href="#main">تجاوز إلى المنيو</a>
+
+<header class="m-hero" id="hero">
+  <div class="m-hero__cover" id="heroCover"></div>
+  <div class="wrap m-hero__inner">
+    <div class="m-hero__bar">
+      <a class="brand" href="https://mjd-menu.pages.dev/index.html" aria-label="MJD MENU">
+        <span class="brand__mark" aria-hidden="true"><img src="https://mjd-menu.pages.dev/images/mjd-seal-96.png" alt="" width="34" height="34"></span>
+        <span class="brand__text">MJD MENU</span>
+      </a>
+      <span class="spacer"></span>
+      <button class="lang-btn" type="button" data-action="lang">EN</button>
+      <button class="icon-btn" type="button" id="shareBtn" aria-label="مشاركة المنيو">
+        <svg class="i i--sm" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+      </button>
+    </div>
+    <div id="heroBody">
+      <div class="m-hero__id">
+        <div class="skeleton" style="width:64px;height:64px;border-radius:18px"></div>
+        <div style="flex:1">
+          <div class="skeleton" style="height:22px;width:60%"></div>
+          <div class="skeleton" style="height:14px;width:80%;margin-top:8px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="m-catbar" id="catBar" hidden>
+  <div class="wrap"><div class="m-catbar__inner" id="catBarInner"></div></div>
+</nav>
+
+<main id="main" tabindex="-1">
+  <div class="wrap">
+    <div class="m-info" id="infoWrap" hidden></div>
+    <div id="menuBody" style="padding-block:16px 8px">
+      <div class="skeleton" style="height:96px;margin-block-end:10px"></div>
+      <div class="skeleton" style="height:96px;margin-block-end:10px"></div>
+      <div class="skeleton" style="height:96px;margin-block-end:10px"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="m-foot">
+  <div class="wrap">
+    <p id="footNote"></p>
+    <a class="m-foot__brand" href="https://mjd-menu.pages.dev/index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19V6l7 5 7-5v13" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span data-en="Electronic menu by MJD MENU">منيو إلكتروني من MJD MENU</span>
+    </a>
+  </div>
+</footer>
+
+<div class="m-bottombar" id="bottomBar" hidden>
+  <div class="wrap m-bottombar__inner">
+    <a class="m-act" id="callBtn" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z"/></svg>
+      <span data-en="Call">اتصال</span>
+    </a>
+    <a class="m-act m-act--wa" id="waBtn" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.7 4.2 3.7 2 .8 2.5.7 2.9.6.4 0 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.2z"/></svg>
+      <span data-en="WhatsApp">واتساب</span>
+    </a>
+    <button class="m-act" id="topBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      <span data-en="Top">أعلى</span>
+    </button>
+  </div>
+</div>
+
+<div class="modal" id="sheet" hidden>
+  <div class="modal__backdrop" data-action="close-sheet"></div>
+  <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="modal__head">
+      <h2 class="modal__title" id="sheetTitle"></h2>
+      <button class="icon-btn" type="button" data-action="close-sheet" aria-label="إغلاق">
+        <svg class="i i--sm" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal__body" id="sheetBody" style="padding:0"></div>
+  </div>
+</div>
+
+<script>
+/* =========================================================================
+   إعدادات الاتصال — كل الأرقام والأسعار والنصوص التجارية بتيجي من قاعدة
+   البيانات (menu_settings) وتتعدل من لوحة الإدارة، مش من هنا.
+   الملف ده فيه بس عنوان المشروع والمفتاح العام.
+   ========================================================================= */
+window.MJD_CONFIG = {
+  url: "https://benudjdxqvvrvxwgtqby.supabase.co",
+  key: "sb_publishable_q6bDwbr6tpsOiKZdsax4Jg_exqpQ_RK",   // مفتاح عام محمي بسياسات الصفوف
+  bucket: "menu-images",
+  version: "1"
+};
+
+</script>
+<script>
+/* =========================================================================
+   MJD MENU — تبديل اللغة (عربي / إنجليزي)
+   الطريقة: كل عنصر فيه نص إنجليزي بيحمل data-en (أو data-en-ph للـplaceholder).
+   العربي هو الأصل، فمفيش قاموس منفصل يتزامن مع الصفحات.
+   ========================================================================= */
+window.MJDI = (function () {
+  const KEY = 'mjd_menu_lang';
+  let lang = 'ar';
+  const listeners = [];
+
+  function remember(el) {
+    if (el.dataset.arText === undefined) el.dataset.arText = el.textContent;
+  }
+
+  function apply() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-en]').forEach(function (el) {
+      remember(el);
+      el.textContent = lang === 'ar' ? el.dataset.arText : el.dataset.en;
+    });
+    document.querySelectorAll('[data-en-ph]').forEach(function (el) {
+      if (el.dataset.arPh === undefined) el.dataset.arPh = el.getAttribute('placeholder') || '';
+      el.setAttribute('placeholder', lang === 'ar' ? el.dataset.arPh : el.dataset.enPh);
+    });
+    document.querySelectorAll('.lang-btn').forEach(function (b) {
+      b.textContent = lang === 'ar' ? 'EN' : 'ع';
+      b.setAttribute('aria-label', lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
+    });
+    document.querySelectorAll('[data-lang-label]').forEach(function (el) {
+      el.textContent = lang === 'ar' ? el.dataset.arLabel : el.dataset.enLabel;
+    });
+    listeners.forEach(function (fn) { try { fn(lang); } catch (e) { console.error(e); } });
+  }
+
+  function set(next) {
+    lang = next === 'en' ? 'en' : 'ar';
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+    apply();
+  }
+
+  function init() {
+    try { lang = localStorage.getItem(KEY) === 'en' ? 'en' : 'ar'; } catch (e) {}
+    apply();
+    document.addEventListener('click', function (e) {
+      const b = e.target.closest('[data-action="lang"], .lang-btn');
+      if (b) { e.preventDefault(); set(lang === 'ar' ? 'en' : 'ar'); }
+    });
+  }
+
+  return {
+    init: init,
+    set: set,
+    toggle: function () { set(lang === 'ar' ? 'en' : 'ar'); },
+    get lang() { return lang; },
+    isAr: function () { return lang === 'ar'; },
+    /* t('عربي', 'English') */
+    t: function (ar, en) { return lang === 'ar' ? ar : (en || ar); },
+    onChange: function (fn) { listeners.push(fn); },
+    apply: apply
+  };
+})();
+
+</script>
+<script>
+/* =========================================================================
+   MJD MENU — طبقة البيانات (Supabase REST) بدون أي مكتبات خارجية
+   ========================================================================= */
+window.MJD = (function () {
+  const CFG = window.MJD_CONFIG;
+  const SESSION_KEY = 'mjd_menu_session_v1';
+  const SETTINGS_TTL = 5 * 60 * 1000;
+  let session = null;
+  let settingsCache = { at: 0, data: null };
+
+  /* ---------------------------------------------------------------- أدوات */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function money(n) {
+    const v = Number(n || 0);
+    return v.toFixed(3);
+  }
+  function qs(sel, root) { return (root || document).querySelector(sel); }
+  function qsa(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function slugify(s) {
+    return String(s || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9\u0600-\u06FF\s-]/g, '')
+      .trim()
+      .replace(/\s+/g, '-')
+      .replace(/-+/g, '-')
+      .slice(0, 40);
+  }
+  function toast(msg, ms) {
+    let t = qs('#toast');
+    if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; document.body.appendChild(t); }
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(t._h);
+    t._h = setTimeout(function () { t.hidden = true; }, ms || 2600);
+  }
+
+  /* ------------------------------------------------------------- الجلسة */
+  function loadSession() {
+    try { session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch (e) { session = null; }
+    return session;
+  }
+  function saveSession(s) {
+    session = s;
+    if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+    else localStorage.removeItem(SESSION_KEY);
+  }
+  function jwtExpired(t) {
+    try {
+      const p = JSON.parse(atob(String(t).split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+      return !!(p && p.exp) && (p.exp * 1000) < (Date.now() + 5000);
+    } catch (e) { return false; }
+  }
+  function accessToken() {
+    if (!session) loadSession();
+    if (session && session.access_token) {
+      if (jwtExpired(session.access_token)) { saveSession(null); return CFG.key; }
+      return session.access_token;
+    }
+    return CFG.key;
+  }
+
+  /* -------------------------------------------------------------- الطلبات */
+  async function request(path, opts) {
+    opts = opts || {};
+    const headers = Object.assign({
+      apikey: CFG.key,
+      Authorization: 'Bearer ' + accessToken(),
+      'Content-Type': 'application/json'
+    }, opts.headers || {});
+    const res = await fetch(CFG.url + path, Object.assign({}, opts, { headers: headers }));
+    const text = await res.text();
+    let body = null;
+    try { body = text ? JSON.parse(text) : null; } catch (e) { body = text; }
+    if (!res.ok) {
+      if (res.status === 401 && !opts._anonRetry && headers.Authorization !== 'Bearer ' + CFG.key) {
+        saveSession(null);
+        settingsCache = { at: 0, data: null };
+        return request(path, Object.assign({}, opts, { _anonRetry: true }));
+      }
+      const msg = (body && (body.message || body.error_description || body.error)) || ('HTTP ' + res.status);
+      const err = new Error(msg);
+      err.status = res.status;
+      err.body = body;
+      throw err;
+    }
+    return body;
+  }
+
+  /* -------------------------------------------------------------- القراءة */
+  async function settings(force) {
+    if (!force && settingsCache.data && Date.now() - settingsCache.at < SETTINGS_TTL) return settingsCache.data;
+    const rows = await request('/rest/v1/menu_settings?select=key,value');
+    const out = {};
+    (rows || []).forEach(function (r) { out[r.key] = r.value; });
+    settingsCache = { at: Date.now(), data: out };
+    return out;
+  }
+
+  async function restaurantBySlug(slug) {
+    const rows = await request('/rest/v1/menu_restaurants?slug=eq.' + encodeURIComponent(slug) + '&select=*');
+    return (rows || [])[0] || null;
+  }
+
+  async function menu(slug) {
+    const r = await restaurantBySlug(slug);
+    if (!r) return null;
+    const rid = r.id;
+    const [cats, items] = await Promise.all([
+      request('/rest/v1/menu_categories?restaurant_id=eq.' + rid + '&select=*&order=sort_order.asc'),
+      request('/rest/v1/menu_items?restaurant_id=eq.' + rid + '&select=*&order=sort_order.asc')
+    ]);
+    return { restaurant: r, categories: cats || [], items: items || [] };
+  }
+
+  async function listRestaurants() {
+    return request('/rest/v1/menu_restaurants?select=*&order=sort_order.asc,created_at.asc');
+  }
+
+  /* -------------------------------------------------------------- الكتابة */
+  async function insert(table, row) {
+    const out = await request('/rest/v1/' + table, {
+      method: 'POST',
+      headers: { Prefer: 'return=representation' },
+      body: JSON.stringify(row)
+    });
+    return (out || [])[0] || null;
+  }
+  async function update(table, id, patch) {
+    const out = await request('/rest/v1/' + table + '?id=eq.' + encodeURIComponent(id), {
+      method: 'PATCH',
+      headers: { Prefer: 'return=representation' },
+      body: JSON.stringify(patch)
+    });
+    return (out || [])[0] || null;
+  }
+  async function remove(table, id) {
+    await request('/rest/v1/' + table + '?id=eq.' + encodeURIComponent(id), { method: 'DELETE' });
+    return true;
+  }
+  async function saveSetting(key, value) {
+    await request('/rest/v1/menu_settings?on_conflict=key', {
+      method: 'POST',
+      headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+      body: JSON.stringify({ key: key, value: String(value), updated_at: new Date().toISOString() })
+    });
+    settingsCache.at = 0;
+  }
+
+  /* ------------------------------------------------------------ المصادقة */
+  async function signIn(email, password) {
+    const out = await request('/auth/v1/token?grant_type=password', {
+      method: 'POST',
+      body: JSON.stringify({ email: email, password: password })
+    });
+    saveSession({
+      access_token: out.access_token,
+      refresh_token: out.refresh_token,
+      expires_at: Date.now() + (out.expires_in || 3600) * 1000,
+      user: out.user
+    });
+    return session;
+  }
+  function signOut() { saveSession(null); }
+  async function refresh() {
+    if (!session || !session.refresh_token) return false;
+    try {
+      const out = await request('/auth/v1/token?grant_type=refresh_token', {
+        method: 'POST',
+        body: JSON.stringify({ refresh_token: session.refresh_token })
+      });
+      saveSession({
+        access_token: out.access_token,
+        refresh_token: out.refresh_token,
+        expires_at: Date.now() + (out.expires_in || 3600) * 1000,
+        user: out.user
+      });
+      return true;
+    } catch (e) { saveSession(null); return false; }
+  }
+  async function isAdmin() {
+    if (!session) return false;
+    try {
+      const rows = await request('/rest/v1/menu_admins?select=uid&uid=eq.' + session.user.id);
+      return !!(rows && rows.length);
+    } catch (e) { return false; }
+  }
+
+  /* --------------------------------------------------------------- الصور */
+  async function uploadImage(file, rid) {
+    const blob = await compress(file, 1100, 0.82);
+    const name = (rid || 'shared') + '/' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7) + '.jpg';
+    const res = await fetch(CFG.url + '/storage/v1/object/' + CFG.bucket + '/' + name, {
+      method: 'POST',
+      headers: {
+        apikey: CFG.key,
+        Authorization: 'Bearer ' + accessToken(),
+        'Content-Type': 'image/jpeg',
+        'x-upsert': 'true'
+      },
+      body: blob
+    });
+    if (!res.ok) {
+      const t = await res.text();
+      throw new Error('upload failed: ' + t.slice(0, 120));
+    }
+    return CFG.url + '/storage/v1/object/public/' + CFG.bucket + '/' + name;
+  }
+
+  function compress(file, maxSide, quality) {
+    return new Promise(function (resolve, reject) {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = function () {
+        URL.revokeObjectURL(url);
+        let w = img.width, h = img.height;
+        const scale = Math.min(1, maxSide / Math.max(w, h));
+        w = Math.round(w * scale); h = Math.round(h * scale);
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        c.toBlob(function (b) { b ? resolve(b) : reject(new Error('compress failed')); }, 'image/jpeg', quality);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('image read failed')); };
+      img.src = url;
+    });
+  }
+
+  return {
+    cfg: CFG, esc: esc, money: money, qs: qs, qsa: qsa, slugify: slugify, toast: toast,
+    settings: settings, menu: menu, restaurantBySlug: restaurantBySlug, listRestaurants: listRestaurants,
+    insert: insert, update: update, remove: remove, saveSetting: saveSetting,
+    signIn: signIn, signOut: signOut, refresh: refresh, isAdmin: isAdmin,
+    loadSession: loadSession, saveSession: saveSession, get session() { return session || loadSession(); },
+    uploadImage: uploadImage, request: request
+  };
+})();
+
+</script>
+<script>
+/* =========================================================================
+   MJD MENU — صفحة المنيو العامة
+   ========================================================================= */
+(function () {
+  const { qs, esc, money } = MJD;
+  const state = { r: null, cats: [], items: [], settings: {}, q: '', active: '' };
+
+  const ICONS = {
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>',
+    phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z"/></svg>',
+    wa: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20z"/></svg>',
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>',
+    spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v4M12 17v4M4.5 12h4M15.5 12h4M6.7 6.7l2.8 2.8M14.5 14.5l2.8 2.8M17.3 6.7l-2.8 2.8M9.5 14.5l-2.8 2.8"/></svg>'
+  };
+
+  const T = (ar, en) => MJDI.t(ar, en);
+  const name = (o) => (MJDIs() ? o.name_ar : (o.name_en || o.name_ar));
+  const desc = (o) => (MJDIs() ? o.desc_ar : (o.desc_en || o.desc_ar));
+  const catName = (c) => (MJDIs() ? c.name_ar : (c.name_en || c.name_ar));
+  const MJDIs = () => MJDI.isAr();
+
+  function waLink(num, text) {
+    const digits = String(num || '').replace(/\D/g, '');
+    if (!digits) return '';
+    return 'https://wa.me/' + digits + (text ? '?text=' + encodeURIComponent(text) : '');
+  }
+  function telLink(num) {
+    const digits = String(num || '').replace(/[^\d+]/g, '');
+    return digits ? 'tel:' + digits : '';
+  }
+
+  /* ------------------------------------------------------------------ هيرو */
+  function renderHero() {
+    const r = state.r;
+    const cover = qs('#heroCover');
+    cover.innerHTML = r.cover_url ? '<img src="https://mjd-menu.pages.dev/' + esc(r.cover_url) + '" alt="" fetchpriority="high">' : '';
+    const pills = [];
+    if (r.is_demo) pills.push('<span class="m-hero__pill m-hero__pill--gold">' + T('منيو تجريبي', 'Demo menu') + '</span>');
+    pills.push('<span class="m-hero__pill">' + ICONS.spark + T(state.items.length + ' صنف', state.items.length + ' items') + '</span>');
+    pills.push('<span class="m-hero__pill">' + ICONS.spark + T(state.cats.length + ' أقسام', state.cats.length + ' sections') + '</span>');
+    if (r.show_prices === false) pills.push('<span class="m-hero__pill">' + T('بدون أسعار', 'No prices') + '</span>');
+
+    qs('#heroBody').innerHTML =
+      '<div class="m-hero__id">' +
+        (r.logo_url ? '<img class="m-hero__logo" src="https://mjd-menu.pages.dev/' + esc(r.logo_url) + '" alt="">' : '<div class="m-hero__logo"></div>') +
+        '<div style="min-width:0">' +
+          '<h1 class="m-hero__name">' + esc(name(r)) + '</h1>' +
+          (r.tagline_ar || r.tagline_en ? '<p class="m-hero__tag">' + esc(MJDIs() ? r.tagline_ar : (r.tagline_en || r.tagline_ar)) + '</p>' : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="m-hero__pills">' + pills.join('') + '</div>' +
+      '<div class="m-search">' + ICONS.search +
+        '<input id="searchInput" type="search" inputmode="search" enterkeyhint="search" placeholder="' +
+        T('ابحث عن طبق أو مشروب', 'Search for a dish or drink') + '" value="' + esc(state.q) + '">' +
+      '</div>';
+
+    const si = qs('#searchInput');
+    si.addEventListener('input', function () {
+      state.q = this.value.trim();
+      renderSections();
+    });
+    document.title = name(r) + ' — ' + T('المنيو', 'Menu');
+  }
+
+  /* ------------------------------------------------------------ بطاقة معلومات */
+  function renderInfo() {
+    const r = state.r;
+    const rows = [];
+    const hours = MJDIs() ? r.hours_ar : (r.hours_en || r.hours_ar);
+    const addr = MJDIs() ? r.address_ar : (r.address_en || r.address_ar);
+    if (hours) rows.push('<div class="m-info__row">' + ICONS.clock + '<span>' + esc(hours) + '</span></div>');
+    if (addr) rows.push('<div class="m-info__row">' + ICONS.pin + '<span>' + esc(addr) + '</span></div>');
+    if (r.phone) rows.push('<div class="m-info__row">' + ICONS.phone + '<a href="https://mjd-menu.pages.dev/' + esc(telLink(r.phone)) + '"><b dir="ltr">' + esc(r.phone) + '</b></a></div>');
+    if (r.is_demo) {
+      rows.push('<div class="m-demo">' + ICONS.spark + '<span>' + T('ده منيو تجريبي من MJD MENU — يمكن حذفه في أي وقت.', 'This is a demo menu by MJD MENU — it can be deleted at any time.') + '</span></div>');
+    }
+    if (!rows.length) { qs('#infoWrap').hidden = true; return; }
+    qs('#infoWrap').hidden = false;
+    qs('#infoWrap').innerHTML = '<div class="m-info__card">' + rows.join('') + '</div>';
+  }
+
+  /* ------------------------------------------------------------- شريط الفئات */
+  function renderCats() {
+    const bar = qs('#catBar');
+    if (!state.cats.length) { bar.hidden = true; return; }
+    bar.hidden = false;
+    qs('#catBarInner').innerHTML = state.cats.map(function (c) {
+      return '<button class="chip" type="button" data-cat="' + esc(c.id) + '">' +
+        (c.icon ? '<span class="ico">' + esc(c.icon) + '</span>' : '') + esc(catName(c)) + '</button>';
+    }).join('');
+    qs('#catBarInner').addEventListener('click', function (e) {
+      const b = e.target.closest('[data-cat]');
+      if (!b) return;
+      const sec = document.getElementById('sec-' + b.dataset.cat);
+      if (sec) window.scrollTo({ top: sec.getBoundingClientRect().top + window.scrollY - 58, behavior: 'smooth' });
+      setActive(b.dataset.cat);
+    });
+  }
+
+  function setActive(id) {
+    state.active = id;
+    MJD.qsa('#catBarInner .chip').forEach(function (c) {
+      c.classList.toggle('is-on', c.dataset.cat === id);
+    });
+  }
+
+  /* -------------------------------------------------------------- الأصناف */
+  function itemCard(it) {
+    const price = Number(it.price || 0);
+    const old = it.old_price ? Number(it.old_price) : 0;
+    const tags = [];
+    if (it.is_offer) tags.push('<span class="badge badge--gold">' + esc(it.offer_label_ar || T('عرض', 'Offer')) + '</span>');
+    (it.tags || []).forEach(function (t) {
+      const map = { popular: [T('الأكثر طلباً', 'Popular'), 'badge--brand'], new: [T('جديد', 'New'), 'badge--ok'], hot: [T('حار', 'Spicy'), 'badge--warn'], veg: [T('نباتي', 'Veg'), 'badge--ok'] };
+      const m = map[t];
+      if (m) tags.push('<span class="badge ' + m[1] + '">' + m[0] + '</span>');
+    });
+    if (!it.available) tags.push('<span class="badge badge--muted">' + T('غير متوفر حالياً', 'Unavailable') + '</span>');
+
+    const art = it.image_url
+      ? '<img src="https://mjd-menu.pages.dev/' + esc(it.image_url) + '" alt="" loading="lazy" decoding="async">'
+      : '<span class="mono">' + esc((name(it) || '?').trim().charAt(0)) + '</span>';
+
+    const priceHtml = state.r.show_prices === false ? '' :
+      '<span class="m-price">' + money(price) + '<small>&nbsp;' + T('ر.ع.', 'OMR') + '</small></span>' +
+      (old && old > price ? '<span class="m-price--old">' + money(old) + '</span>' : '');
+
+    return '<button class="m-item' + (it.available ? '' : ' is-off') + '" type="button" data-item="' + esc(it.id) + '">' +
+      '<span class="m-item__art">' + art + '</span>' +
+      '<span class="m-item__body">' +
+        '<span class="m-item__name">' + esc(name(it)) + '</span>' +
+        (desc(it) ? '<span class="m-item__desc">' + esc(desc(it)) + '</span>' : '') +
+        '<span class="m-item__foot">' + priceHtml +
+          (tags.length ? '<span class="m-item__tags">' + tags.join('') + '</span>' : '') +
+        '</span>' +
+      '</span>' +
+    '</button>';
+  }
+
+  function renderSections() {
+    const body = qs('#menuBody');
+    const q = state.q.toLowerCase();
+    const match = function (it) {
+      if (!q) return true;
+      return [it.name_ar, it.name_en, it.desc_ar, it.desc_en].join(' ').toLowerCase().indexOf(q) > -1;
+    };
+    const html = [];
+    let shown = 0;
+
+    if (q) {
+      const hits = state.items.filter(function (it) { return it.visible !== false && match(it); });
+      shown = hits.length;
+      html.push('<section class="m-sec">' +
+        '<div class="m-sec__head"><h2 class="m-sec__title">' + T('نتائج البحث', 'Search results') + '</h2>' +
+        '<span class="m-sec__count">' + T(hits.length + ' نتيجة', hits.length + ' found') + '</span></div>' +
+        (hits.length ? '<div class="m-list">' + hits.map(itemCard).join('') + '</div>'
+          : '<div class="empty">' + ICONS.search + '<p>' + T('مفيش نتايج. جرّب كلمة تانية.', 'No results. Try another word.') + '</p></div>') +
+        '</section>');
+    } else {
+      state.cats.forEach(function (c) {
+        const items = state.items.filter(function (it) { return it.category_id === c.id && it.visible !== false; });
+        if (!items.length) return;
+        shown += items.length;
+        html.push('<section class="m-sec" id="sec-' + esc(c.id) + '" data-sec="' + esc(c.id) + '">' +
+          '<div class="m-sec__head"><h2 class="m-sec__title">' +
+            (c.icon ? '<span class="ico">' + esc(c.icon) + '</span>' : '') + esc(catName(c)) +
+          '</h2><span class="m-sec__count">' + T(items.length + ' صنف', items.length + ' items') + '</span></div>' +
+          '<div class="m-list">' + items.map(itemCard).join('') + '</div></section>');
+      });
+      const orphans = state.items.filter(function (it) {
+        return it.visible !== false && (!it.category_id || !state.cats.some(function (c) { return c.id === it.category_id; }));
+      });
+      if (orphans.length) {
+        html.push('<section class="m-sec"><div class="m-sec__head"><h2 class="m-sec__title">' + T('أصناف أخرى', 'More') + '</h2></div>' +
+          '<div class="m-list">' + orphans.map(itemCard).join('') + '</div></section>');
+      }
+    }
+
+    if (!shown && !q) {
+      body.innerHTML = '<div class="empty">' + ICONS.spark + '<p>' + T('المنيو فاضي دلوقتي. صاحب المطعم لسه بيضيف الأصناف.', 'The menu is empty right now.') + '</p></div>';
+      return;
+    }
+    body.innerHTML = html.join('');
+    body.onclick = function (e) {
+      const b = e.target.closest('[data-item]');
+      if (b) openSheet(b.dataset.item);
+    };
+    if (!q) spy();
+  }
+
+  /* ------------------------------------------------------------- شيت الصنف */
+  function openSheet(id) {
+    const it = state.items.find(function (x) { return x.id === id; });
+    if (!it) return;
+    const sheet = qs('#sheet');
+    qs('#sheetTitle').textContent = name(it);
+    const tags = [];
+    if (it.is_offer) tags.push('<span class="badge badge--gold">' + esc(it.offer_label_ar || T('عرض', 'Offer')) + '</span>');
+    if (!it.available) tags.push('<span class="badge badge--muted">' + T('غير متوفر حالياً', 'Unavailable') + '</span>');
+    (it.tags || []).forEach(function (t) {
+      const map = { popular: [T('الأكثر طلباً', 'Popular'), 'badge--brand'], new: [T('جديد', 'New'), 'badge--ok'], hot: [T('حار', 'Spicy'), 'badge--warn'], veg: [T('نباتي', 'Veg'), 'badge--ok'] };
+      if (map[t]) tags.push('<span class="badge ' + map[t][1] + '">' + map[t][0] + '</span>');
+    });
+    if (it.calories) tags.push('<span class="badge">' + it.calories + T(' سعرة', ' kcal') + '</span>');
+
+    const price = state.r.show_prices === false ? '' :
+      '<div class="m-sheet__price"><span class="m-price">' + money(it.price) + '<small>&nbsp;' + T('ر.ع.', 'OMR') + '</small></span>' +
+      (it.old_price && Number(it.old_price) > Number(it.price) ? '<span class="m-price--old">' + money(it.old_price) + '</span>' : '') + '</div>';
+
+    const wa = waLink(state.r.whatsapp || state.r.phone, T('السلام عليكم، عايز أستفسر عن: ', 'Hello, I would like to ask about: ') + name(it));
+    qs('#sheetBody').innerHTML =
+      (it.image_url ? '<img class="m-sheet__img" src="https://mjd-menu.pages.dev/' + esc(it.image_url) + '" alt="">' : '') +
+      '<div class="m-sheet__body">' +
+        (desc(it) ? '<p class="m-sheet__desc">' + esc(desc(it)) + '</p>' : '') +
+        price +
+        (tags.length ? '<div class="m-sheet__meta">' + tags.join('') + '</div>' : '') +
+        (wa && it.available ? '<a class="btn btn--brand btn--block" style="margin-block-start:16px" href="https://mjd-menu.pages.dev/' + esc(wa) + '" target="_blank" rel="noopener">' + T('اطلب على واتساب', 'Order on WhatsApp') + '</a>' : '') +
+      '</div>';
+    sheet.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSheet() {
+    qs('#sheet').hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  /* --------------------------------------------------------------- تمرير */
+  let spyObs = null;
+  function spy() {
+    if (spyObs) spyObs.disconnect();
+    const secs = MJD.qsa('[data-sec]');
+    if (!secs.length) return;
+    spyObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) setActive(en.target.dataset.sec);
+      });
+    }, { rootMargin: '-70px 0px -70% 0px', threshold: 0 });
+    secs.forEach(function (s) { spyObs.observe(s); });
+    setActive(secs[0].dataset.sec);
+  }
+
+  /* ------------------------------------------------------------- حالات خطأ */
+  function fail(msg) {
+    qs('#menuBody').innerHTML = '<div class="empty" style="padding-block:60px">' + ICONS.spark +
+      '<h2 style="font-size:1.1rem">' + T('المنيو مش متاح دلوقتي', 'Menu unavailable') + '</h2>' +
+      '<p style="max-width:32ch">' + esc(msg) + '</p>' +
+      '<a class="btn btn--brand" href="https://mjd-menu.pages.dev/index.html" style="margin-block-start:10px">' + T('الصفحة الرئيسية', 'Home') + '</a></div>';
+  }
+
+  /* ------------------------------------------------------------------ تشغيل */
+  async function boot() {
+    MJDI.init();
+    MJDI.onChange(function () { if (state.r) { renderHero(); renderInfo(); renderCats(); renderSections(); } });
+    qs('#sheet').addEventListener('click', function (e) {
+      if (e.target.closest('[data-action="close-sheet"]')) closeSheet();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
+    qs('#topBtn').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+    try {
+      const settings = await MJD.settings();
+      state.settings = settings;
+      const params = new URLSearchParams(location.search);
+      const slug = params.get('r') || params.get('slug') || settings.demo_slug || '';
+      if (!slug) { fail(T('مفيش مطعم محدد في الرابط.', 'No restaurant in the link.')); return; }
+      const data = await MJD.menu(slug);
+      if (!data || !data.restaurant) { fail(T('مفيش منيو بالرابط ده.', 'No menu at this link.')); return; }
+      state.r = data.restaurant;
+      state.cats = data.categories.filter(function (c) { return c.visible !== false; }).sort(function (a, b) { return (a.sort_order || 0) - (b.sort_order || 0); });
+      state.items = data.items.sort(function (a, b) { return (a.sort_order || 0) - (b.sort_order || 0); });
+
+      renderHero();
+      renderInfo();
+      renderCats();
+      renderSections();
+
+      const call = qs('#callBtn'), wa = qs('#waBtn');
+      if (state.r.phone) call.href = telLink(state.r.phone); else call.hidden = true;
+      const wl = waLink(state.r.whatsapp || state.r.phone, T('السلام عليكم، شفت منيوكم على MJD MENU', 'Hello, I found your menu on MJD MENU'));
+      if (wl) wa.href = wl; else wa.hidden = true;
+      qs('#bottomBar').hidden = false;
+
+      qs('#shareBtn').addEventListener('click', async function () {
+        const url = location.href;
+        const title = name(state.r);
+        try {
+          if (navigator.share) await navigator.share({ title: title, url: url });
+          else { await navigator.clipboard.writeText(url); MJD.toast(T('تم نسخ الرابط', 'Link copied')); }
+        } catch (e) {}
+      });
+
+      qs('#footNote').textContent = (MJDIs() ? state.r.address_ar : (state.r.address_en || state.r.address_ar)) || '';
+    } catch (e) {
+      console.error(e);
+      fail(T('تعذّر تحميل المنيو. جرّب تحديث الصفحة.', 'Could not load the menu. Try refreshing.') + ' (' + (e.message || '') + ')');
+    }
+  }
+
+  boot();
+})();
+
+</script>
+</body>
+</html>
